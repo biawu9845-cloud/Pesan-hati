@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ada Pesan Buat Nga 🤍</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, #ffd9e4 0%, #fff4f7 45%, #ffffff 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 15px 50px rgba(120, 50, 70, 0.15);
+      text-align: center;
+      animation: masuk 0.6s ease;
+    }
+
+    @keyframes masuk {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 27px;
+      margin-bottom: 14px;
+      color: #d65378;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #d65378;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 15px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+      outline: none;
+      text-align: center;
+    }
+
+    input:focus {
+      border-color: #e57495;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      margin-top: 15px;
+      background: #df6689;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #cc5276;
+    }
+
+    .secondary {
+      background: #f4e0e6;
+      color: #a64562;
+    }
+
+    .secondary:hover {
+      background: #ecd1da;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: masuk 0.6s ease;
+    }
+
+    .message {
+      text-align: left;
+    }
+
+    .progress {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .heart {
+      font-size: 42px;
+      margin-bottom: 15px;
+      animation: heartBeat 1.5s infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.12);
+      }
+    }
+
+    .error {
+      display: none;
+      color: #cf3d5c;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .final-question {
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1.6;
+      color: #c54c70;
+      margin: 25px 0;
+    }
+
+    .watermark {
+      margin-top: 25px;
+      padding-top: 18px;
+      border-top: 1px solid #f0dce2;
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 0.4px;
+    }
+
+    .watermark strong {
+      color: #d18a9e;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HALAMAN MASUKKAN NAMA -->
+  <div class="page active" id="page0">
+    <div class="card">
+
+      <div class="heart">🤍</div>
+
+      <h1>Sebelum Mulai...</h1>
+
+      <p>Masukkan nama nga dulu.</p>
+
+      <input
+        type="text"
+        id="nama"
+        placeholder="Nama nga..."
+        autocomplete="off"
+      >
+
+      <button onclick="simpanNama()">
+        Lanjut
+      </button>
+
+      <div class="watermark">
+        Web ini dibuat oleh <strong>Hafizhul Furqon</strong>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- TARIK NAFAS -->
+  <div class="page" id="page1">
+    <div class="card">
+
+      <div class="heart">😮‍💨</div>
+
+      <h2>Hei, <span class="namaUser"></span>...</h2>
+
+      <p>
+        Tarik nafas dulu sebelum buka pesan ini.
+      </p>
+
+      <p>Serius 😭</p>
+
+      <p>
+        Tarik nafas...
+      </p>
+
+      <p>
+        Buang pelan-pelan...
+      </p>
+
+      <p>Oke?</p>
+
+      <button onclick="showPage(2)">
+        Sudah 😭
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- INPUT CODE -->
+  <div class="page" id="page2">
+    <div class="card">
+
+      <div class="heart">🔐</div>
+
+      <h2>Satu hal lagi...</h2>
+
+      <p>
+        Masukkan code yang kita kasih lewat chat WA.
+      </p>
+
+      <input
+        type="password"
+        id="kode"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="Masukkan code"
+      >
+
+      <button onclick="cekKode()">
+        Buka Pesan
+      </button>
+
+      <div class="error" id="errorKode">
+        Code salah 😭 coba ingat lagi yang kita kasih di WA.
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- PESAN 1 -->
+  <div class="page" id="page3">
+    <div class="card message">
+
+      <div class="progress">1 / 6</div>
+
+      <p>
+        Awalnya kita sebenarnya tidak ada rasa apa-apa p nga.
+      </p>
+
+      <p>
+        Pas awal masuk sekolah, kita lihat nga ya biasa aja.
+        Cuma teman sekelas biasa, tidak pernah kepikiran bakal suka p nga
+        atau bakal sedekat sekarang.
+      </p>
+
+      <p>
+        Terus waktu itu torang disuruh kumpul uang kelas 50 ribu satu orang.
+      </p>
+
+      <p>
+        Kita belum punya uangnya waktu itu, terus karena nga bendahara
+        jadi nga yang minta uang kas p kita.
+      </p>
+
+      <p>
+        Lucunya, mungkin dari situ semuanya mulai.
+      </p>
+
+      <button onclick="showPage(4)">
+        Next →
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- PESAN 2 -->
+  <div class="page" id="page4">
+    <div class="card message">
+
+      <div class="progress">2 / 6</div>
+
+      <p>
+        Entah kenapa setelah itu kita jadi mulai perhatiin nga.
+      </p>
+
+      <p>
+        Awalnya cuma tertarik biasa, terus lama-lama torang mulai sering
+        ngobrol, sering sama-sama, sering lama pulang sekolah,
+        bahkan pernah jalan berdua juga.
+      </p>
+
+      <p>
+        Dari situ kita mulai lebih kenal nga.
+      </p>
+
+      <p>
+        Dan makin lama kita kenal nga, makin kita sadar kalau nga itu
+        orang yang asik skli.
+      </p>
+
+      <p>
+        Nga pengertian, nga tahu cara menghargai orang, dan yang paling
+        kita suka, nga itu pendengar terbaik sepanjang sejarah
+        pertemanan kita wkwk.
+      </p>
+
+      <p>
+        Serius.
+      </p>
+
+      <button onclick="showPage(5)">
+        Next →
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- PESAN 3 -->
+  <div class="page" id="page5">
+    <div class="card message">
+
+      <div class="progress">3 / 6</div>
+
+      <p>
+        Kita nyaman skli cerita p nga.
+      </p>
+
+      <p>
+        Kadang cerita hal penting, kadang juga cuma cerita hal tidak jelas,
+        tapi tetap saja rasanya enak kalau ngobrol p nga.
+      </p>
+
+      <p>
+        Mungkin karena itu juga, rasa yang awalnya cuma tertarik
+        lama-lama berubah jadi suka.
+      </p>
+
+      <p>
+        Dan sekarang nga juga sudah tahu kalau kita suka p nga.
+      </p>
+
+      <p>
+        Makanya kita bikin ini bukan buat kasih tahu sesuatu yang
+        nga belum tahu.
+      </p>
+
+      <p>
+        Kita cuma mau cerita dari awal, biar nga tahu sebenarnya
+        kenapa kita bisa suka p nga sampai sekarang.
+      </p>
+
+      <button onclick="showPage(6)">
+        Next →
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- PESAN 4 -->
+  <div class="page" id="page6">
+    <div class="card message">
+
+      <div class="progress">4 / 6</div>
+
+      <p>
+        Kita juga tidak mau bikin nga merasa harus kasih jawaban
+        atau harus punya hubungan sama kita.
+      </p>
+
+      <p>
+        Palingan ngpe orang tua blum ksih olo pacaran ng,
+        jadi kita juga paham kalau sekarang mungkin memang belum waktunya.
+      </p>
+
+      <p>
+        Kita tahu nga juga orangnya suka berteman p semua orang,
+        dan kita tidak mau perasaan kita malah bikin nga jadi tidak nyaman
+        atau bikin torang jadi jauh.
+      </p>
+
+      <p>
+        Jadi sebenarnya tidak ada tuntutan apa-apa dari semua ini.
+      </p>
+
+      <p>
+        Kita cuma mau jujur.
+      </p>
+
+      <p>
+        <b>Kita masih suka p nga.</b>
+      </p>
+
+      <button onclick="showPage(7)">
+        Next →
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- PESAN 5 -->
+  <div class="page" id="page7">
+    <div class="card message">
+
+      <div class="progress">5 / 6</div>
+
+      <p>
+        Kalau sekarang torang memang cuma just friend, kita tidak masalah.
+      </p>
+
+      <p>
+        Kita tetap senang torang masih bisa ngobrol, bercanda, cerita,
+        dan masih bisa dekat seperti sekarang.
+      </p>
+
+      <p>
+        Kita tidak tahu nanti kedepannya bakal bagaimana.
+      </p>
+
+      <p>
+        Mungkin torang tetap teman.
+      </p>
+
+      <p>
+        Mungkin juga suatu hari nanti ada cerita lain.
+      </p>
+
+      <p>
+        Kita tidak tahu.
+      </p>
+
+      <p>
+        Tapi satu hal yang kita tahu, kita senang pernah kenal nga.
+      </p>
+
+      <p>
+        Dan kalau ditanya kenapa kita suka p nga,
+        sebenarnya bukan karena satu hal besar.
+      </p>
+
+      <p>
+        Tapi karena banyak hal kecil.
+      </p>
+
+      <button onclick="showPage(8)">
+        Next →
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- PESAN 6 -->
+  <div class="page" id="page8">
+    <div class="card message">
+
+      <div class="progress">6 / 6</div>
+
+      <p>
+        Dari uang kas 50 ribu itu, dari obrolan torang,
+        dari waktu pulang sekolah, dari jalan berdua,
+        sampai dari cara nga dengar cerita kita.
+      </p>
+
+      <p>
+        Semua hal kecil itu yang akhirnya bikin nga jadi
+        orang yang spesial buat kita.
+      </p>
+
+      <p>
+        Jadi nga tidak perlu merasa harus jawab apa-apa.
+      </p>
+
+      <p>
+        Kita juga sebenarnya tidak tahu nga sekarang
+        ada rasa suka p siapa, atau memang tidak ada sama sekali.
+      </p>
+
+      <p>
+        Tapi kita mau tanya satu hal.
+      </p>
+
+      <button onclick="showPage(9)">
+        Apa? 😭
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- PERTANYAAN -->
+  <div class="page" id="page9">
+    <div class="card">
+
+      <div class="heart">🤍</div>
+
+      <h2><span class="namaUser"></span>...</h2>
+
+      <div class="final-question">
+        Kalau misalkan sebenarnya nga juga ada rasa p kita,
+        dan kalau misalkan torang pacaran...
+        <br><br>
+        nga mau?
+      </div>
+
+      <p>
+        Mungkin torang tidak perlu langsung kasih tahu semua orang dulu.
+        Backstreet dulu juga tidak apa-apa, kalau memang itu bikin
+        nga lebih nyaman.
+      </p>
+
+      <p>
+        Tapi kalau nga belum mau, bilang saja.
+      </p>
+
+      <p>
+        Kita tidak mau nga iyakan cuma karena tidak enak p kita.
+      </p>
+
+      <button onclick="jawabIya()">
+        Iya, kita mau 🤍
+      </button>
+
+      <button class="secondary" onclick="jawabBelum()">
+        Kita belum bisa
+      </button>
+
+      <button class="secondary" onclick="jawabNgobrol()">
+        Kita mau bicara dulu
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
+
+<script>
+
+  let namaOrang = "";
+
+  function showPage(pageNumber) {
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+      page.classList.remove("active");
+    });
+
+    const nextPage = document.getElementById("page" + pageNumber);
+
+    nextPage.classList.add("active");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+
+  function simpanNama() {
+
+    const inputNama = document.getElementById("nama");
+
+    namaOrang = inputNama.value.trim();
+
+    if (namaOrang === "") {
+      alert("Isi nama dulu 😭");
+      return;
+    }
+
+    document.querySelectorAll(".namaUser").forEach(el => {
+      el.textContent = namaOrang;
+    });
+
+    showPage(1);
+  }
+
+
+  function cekKode() {
+
+    const kode = document.getElementById("kode").value;
+
+    const error = document.getElementById("errorKode");
+
+    if (kode === "201110") {
+
+      error.style.display = "none";
+
+      showPage(3);
+
+    } else {
+
+      error.style.display = "block";
+
+    }
+  }
+
+
+  function bukaWhatsApp(pesan) {
+
+    const nomorWA = "6281243484531";
+
+    const url =
+      "https://wa.me/" +
+      nomorWA +
+      "?text=" +
+      encodeURIComponent(pesan);
+
+    window.location.href = url;
+  }
+
+
+  function jawabIya() {
+
+    const pesan =
+`Kita sudah baca semuanya 😭🤍
+
+Jawaban kita...
+
+IYA, kita mau.
+
+- ${namaOrang}`;
+
+    bukaWhatsApp(pesan);
+  }
+
+
+  function jawabBelum() {
+
+    const pesan =
+`Kita sudah baca semuanya.
+
+Makasih sudah jujur p kita 🤍
+
+Tapi untuk sekarang kita belum bisa.
+
+Kita harap torang tetap baik-baik saja.
+
+- ${namaOrang}`;
+
+    bukaWhatsApp(pesan);
+  }
+
+
+  function jawabNgobrol() {
+
+    const pesan =
+`Kita sudah baca semuanya 😭
+
+Kita belum mau langsung jawab iya atau tidak.
+
+Kita mau torang bicara dulu soal ini.
+
+- ${namaOrang}`;
+
+    bukaWhatsApp(pesan);
+  }
+
+</script>
+
+</body>
+</html>
